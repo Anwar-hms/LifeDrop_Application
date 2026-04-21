@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>LifeDrop – Emergency Blood Connect</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background: #F5F7FA;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    /* Mobile-first container - realistic phone frame */
+    .phone-mock {
+      max-width: 400px;
+      width: 100%;
+      background: white;
+      border-radius: 44px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      position: relative;
+      height: 700px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s;
+    }
+
+    /* status bar placeholder */
+    .status-bar {
+      padding: 14px 20px 6px 20px;
+      background: white;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* main scrollable content */
+    .app-screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 18px 28px 18px;
+      scroll-behavior: smooth;
+    }
+
+    /* hide scrollbar for cleaner UI (optional) */
+    .app-screen::-webkit-scrollbar {
+      width: 4px;
+    }
+    .app-screen::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .app-screen::-webkit-scrollbar-thumb {
+      background: #E53935;
+      border-radius: 8px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    .logo {
+      text-align: center;
+      margin: 24px 0 12px 0;
+    }
+    .logo-icon {
+      font-size: 52px;
+      background: #E53935;
+      width: 70px;
+      height: 70px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+      color: white;
+      box-shadow: 0 10px 15px -3px rgba(229, 57, 53, 0.3);
+    }
+    .tagline {
+      text-align: center;
+      color: #475569;
+      font-size: 16px;
+      font-weight: 500;
+      margin: 12px 0 28px;
+    }
+
+    /* BUTTONS - large, primary red, secondary grey, danger */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 60px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #E53935;
+      color: white;
+      box-shadow: 0 4px 8px rgba(229, 57, 53, 0.2);
+    }
+    .btn-primary:active { transform: scale(0.97); background: #c62828; }
+    .btn-secondary {
+      background: #EFF3F6;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+    .btn-secondary:active { background: #e2e8f0; }
+    .btn-danger {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .btn-danger:active { background: #fee2e2; }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #E53935;
+      color: #E53935;
+    }
+
+    /* Cards & form elements */
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid #edf2f7;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 6px;
+      display: block;
+    }
+    select, input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border-radius: 24px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      font-family: inherit;
+      outline: none;
+      transition: 0.2s;
+    }
+    select:focus, input:focus {
+      border-color: #E53935;
+      box-shadow: 0 0 0 2px rgba(229,57,53,0.2);
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFE;
+      border-radius: 60px;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .stepper-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 40px;
+      background: white;
+      border: none;
+      font-size: 24px;
+      font-weight: bold;
+      color: #E53935;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .stepper-value {
+      font-size: 22px;
+      font-weight: 700;
+      min-width: 50px;
+      text-align: center;
+    }
+    .location-badge {
+      background: #F1F5F9;
+      border-radius: 30px;
+      padding: 12px 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    /* loader + map preview */
+    .loader-container {
+      text-align: center;
+      padding: 32px 0;
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #ffe5e5;
+      border-top: 4px solid #E53935;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .map-preview {
+      background: #e9f0f5;
+      height: 140px;
+      border-radius: 28px;
+      margin: 16px 0;
+      background-image: radial-gradient(circle at 20% 40%, #cbd5e1 1.5px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2c3e66;
+      font-weight: 500;
+      position: relative;
+    }
+    .donor-card {
+      background: white;
+      border-radius: 28px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border-left: 6px solid #E53935;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+    .flex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toggle-switch {
+      width: 52px;
+      height: 28px;
+      background: #cbd5e1;
+      border-radius: 40px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .toggle-switch.active {
+      background: #E53935;
+    }
+    .toggle-knob {
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 24px;
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      transition: 0.2s;
+    }
+    .toggle-switch.active .toggle-knob {
+      left: 26px;
+    }
+    /* hidden utility */
+    .hidden {
+      display: none;
+    }
+    .text-small {
+      font-size: 13px;
+      color: #64748b;
+    }
+    .distance {
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div class="phone-mock" id="appContainer">
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋 100%</span>
+  </div>
+  <div class="app-screen" id="screenContainer">
+    <!-- dynamic screens injected via JS -->
+  </div>
+</div>
+
+<script>
+  // ---------- STATE MANAGEMENT ----------
+  let currentUserType = "requester"; // 'requester' or 'donor'
+  let currentScreen = "splash"; // splash, requestForm, searching, donorFound, completed, donorHome, incomingRequest, liveConnection
+  let requesterState = {
+    bloodGroup: "A+",
+    units: 2,
+    hospital: "",
+    location: "Auto-detecting...",
+    donor: null,
+    requestActive: false,
+    searchingInterval: null
+  };
+  let donorState = {
+    name: "Rahul Sharma",
+    bloodGroup: "O+",
+    isAvailable: true,
+    currentEmergency: null
+  };
+  let mockDonorFound = {
+    name: "Ayesha Khan",
+    bloodGroup: "A+",
+    distance: "1.2 km",
+    phone: "+880 1234 567890",
+    chatId: "donor_ayesha"
+  };
+
+  // Helper to update UI
+  function render() {
+    const container = document.getElementById('screenContainer');
+    if (!container) return;
+    let html = '';
+    if (currentUserType === 'requester') {
+      switch(currentScreen) {
+        case 'splash':
+          html = getSplashScreen();
+          break;
+        case 'requestForm':
+          html = getEmergencyRequestForm();
+          break;
+        case 'searching':
+          html = getSearchingDonorsScreen();
+          break;
+        case 'donorFound':
+          html = getDonorFoundScreen();
+          break;
+        case 'completed':
+          html = getRequestCompletedScreen();
+          break;
+        default:
+          html = getSplashScreen();
+      }
+    } else { // donor side
+      switch(currentScreen) {
+        case 'donorHome':
+          html = getDonorHomeScreen();
+          break;
+        case 'incomingRequest':
+          html = getIncomingRequestScreen();
+          break;
+        case 'liveConnection':
+          html = getLiveConnectionScreen();
+          break;
+        default:
+          html = getDonorHomeScreen();
+      }
+    }
+    container.innerHTML = html;
+    attachEventListeners();
+  }
+
+  // ---------- SCREENS: REQUESTER FLOW ----------
+  function getSplashScreen() {
+    return `
+      <div class="logo">
+        <div class="logo-icon">🩸</div>
+      </div>
+      <div class="tagline">Need Blood? One Tap Can Save a Life</div>
+      <button class="btn btn-primary" id="requestBloodBtn">REQUEST BLOOD</button>
+      <div style="margin-top: 20px; text-align: center;">
+        <button class="btn btn-secondary" id="switchToDonorBtn">I'm a Donor →</button>
+      </div>
+      <div class="text-small" style="text-align:center; margin-top:32px;">Emergency-first · Real-time</div>
+    `;
+  }
+
+  function getEmergencyRequestForm() {
+    return `
+      <h2 style="margin-bottom: 20px;">🚨 Emergency Request</h2>
+      <div class="card">
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select id="bloodGroupSelect">
+            <option ${requesterState.bloodGroup === 'A+' ? 'selected' : ''}>A+</option>
+            <option ${requesterState.bloodGroup === 'A-' ? 'selected' : ''}>A-</option>
+            <option ${requesterState.bloodGroup === 'B+' ? 'selected' : ''}>B+</option>
+            <option ${requesterState.bloodGroup === 'B-' ? 'selected' : ''}>B-</option>
+            <option ${requesterState.bloodGroup === 'O+' ? 'selected' : ''}>O+</option>
+            <option ${requesterState.bloodGroup === 'O-' ? 'selected' : ''}>O-</option>
+            <option ${requesterState.bloodGroup === 'AB+' ? 'selected' : ''}>AB+</option>
+            <option ${requesterState.bloodGroup === 'AB-' ? 'selected' : ''}>AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Units Required</label>
+          <div class="stepper">
+            <button class="stepper-btn" id="decrementUnits">−</button>
+            <span class="stepper-value" id="unitsValue">${requesterState.units}</span>
+            <button class="stepper-btn" id="incrementUnits">+</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Hospital Name (Optional)</label>
+          <input type="text" id="hospitalInput" placeholder="e.g., City Hospital" value="${requesterState.hospital}">
+        </div>
+        <div class="form-group">
+          <label>📍 Your Location</label>
+          <div class="location-badge" id="locationDisplay">
+            <span>📍</span> ${requesterState.location}
+          </div>
+          <button class="btn btn-secondary" id="refreshLocation" style="margin-top:8px; padding:10px;">Refresh Location</button>
+        </div>
+        <button class="btn btn-primary" id="sendEmergencyBtn">SEND EMERGENCY REQUEST</button>
+        <button class="btn btn-danger" id="cancelRequestBtn">Cancel</button>
+      </div>
+    `;
+  }
+
+  function getSearchingDonorsScreen() {
+    return `
+      <div class="loader-container">
+        <div class="spinner"></div>
+        <h3 style="margin-top: 10px;">Searching nearby donors...</h3>
+        <div class="map-preview" style="margin-top: 20px;">
+          🗺️ Live Map Preview · locating donors within 3km
+        </div>
+        <p class="text-small" style="margin-top: 24px;">Status: Pending · Emergency broadcast active</p>
+        <button class="btn btn-secondary" id="cancelSearchBtn" style="margin-top: 24px;">Cancel Request</button>
+      </div>
+    `;
+  }
+
+  function getDonorFoundScreen() {
+    const donor = requesterState.donor || mockDonorFound;
+    return `
+      <div style="margin-bottom: 20px;">
+        <span style="background:#E53935; color:white; padding:6px 16px; border-radius: 40px;">✅ Donor Matched</span>
+      </div>
+      <div class="donor-card">
+        <div class="flex-row">
+          <h3>${donor.name}</h3>
+          <span class="distance">${donor.distance}</span>
+        </div>
+        <p style="font-size: 20px; font-weight: bold; margin: 8px 0;">${donor.bloodGroup}</p>
+        <div class="flex-row" style="margin-top: 16px;">
+          <button class="btn btn-primary" id="callDonorBtn" style="flex:1; margin:0;">📞 CALL</button>
+          <button class="btn btn-secondary" id="chatDonorBtn" style="flex:1; margin:0;">💬 CHAT</button>
+        </div>
+      </div>
+      <button class="btn btn-danger" id="completeManualBtn" style="margin-top: 12px;">✓ Mark as Completed</button>
+    `;
+  }
+
+  function getRequestCompletedScreen() {
+    return `
+      <div style="text-align: center; margin: 32px 0;">
+        <div style="background: #e8f5e9; width: 80px; height: 80px; border-radius: 80px; display: inline-flex; align-items: center; justify-content: center; font-size: 44px;">✅</div>
+        <h2 style="margin: 24px 0 12px;">Request Completed</h2>
+        <p>Thank you for using LifeDrop. Help us improve.</p>
+        <button class="btn btn-primary" id="thankDonorBtn" style="margin-top: 32px;">❤️ Thank Donor</button>
+        <button class="btn btn-danger" id="reportIssueBtn">⚠️ Report Issue</button>
+        <button class="btn btn-secondary" id="newRequestBtn">+ New Request</button>
+        <button class="btn btn-secondary" id="backToSplashHome">Home</button>
+      </div>
+    `;
+  }
+
+  // DONOR SIDE
+  function getDonorHomeScreen() {
+    return `
+      <div class="flex-row" style="margin-bottom: 16px;">
+        <div><h2>Hello, ${donorState.name}</h2><p style="color:#E53935; font-weight:bold;">${donorState.bloodGroup}</p></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>Available</span>
+          <div id="availabilityToggle" class="toggle-switch ${donorState.isAvailable ? 'active' : ''}">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin-bottom: 12px;">⚡ Your status: ${donorState.isAvailable ? '🔴 RECEIVING ALERTS' : '⏸️ Offline'}</p>
+        <p class="text-small">When available, you will receive real-time emergency requests nearby.</p>
+      </div>
+      <button class="btn btn-secondary" id="switchToRequesterBtn">Switch to Requester Mode</button>
+      <div class="text-small" style="margin-top: 32px; text-align:center;">LifeDrop · be a lifeline</div>
+    `;
+  }
+
+  function getIncomingRequestScreen() {
+    const req = { bloodGroup: requesterState.bloodGroup, units: requesterState.units, distance: '1.8 km', hospital: requesterState.hospital || 'General Hospital' };
+    return `
+      <div class="card" style="border: 2px solid #E53935;">
+        <h3>🚨 INCOMING EMERGENCY</h3>
+        <p style="font-size: 32px; font-weight:800; margin: 12px 0;">${req.bloodGroup}</p>
+        <p>📦 Units: ${req.units} unit(s)</p>
+        <p>🏥 ${req.hospital}</p>
+        <p>📍 Distance: ${req.distance}</p>
+        <div class="flex-row" style="margin-top: 24px;">
+          <button class="btn btn-primary" id="acceptEmergencyBtn" style="flex:1;">ACCEPT ✅</button>
+          <button class="btn btn-danger" id="declineEmergencyBtn" style="flex:1;">DECLINE ❌</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function getLiveConnectionScreen() {
+    return `
+      <div class="card">
+        <h3>🩸 Live Connection</h3>
+        <p><strong>Patient Details:</strong> Emergency patient, need immediate help.</p>
+        <p><strong>Hospital:</strong> ${requesterState.hospital || 'City Care Medical'}</p>
+        <div class="map-preview" style="height: 140px; margin: 16px 0;">📍 Live Map with navigation route</div>
+        <div class="flex-row">
+          <button class="btn btn-primary" id="liveCallBtn">📞 CALL</button>
+          <button class="btn btn-secondary" id="liveChatBtn">💬 CHAT</button>
+          <button class="btn btn-secondary" id="navigateBtn">🧭 NAVIGATE</button>
+        </div>
+        <button class="btn btn-danger" id="completeDonationBtn" style="margin-top: 20px;">✅ Complete Donation</button>
+      </div>
+    `;
+  }
+
+  // simulate location detection
+  function simulateLocationDetection() {
+    if (currentUserType === 'requester') {
+      requesterState.location = "📍 Dhaka, Banani (auto)";
+      const locSpan = document.getElementById('locationDisplay');
+      if (locSpan) locSpan.innerHTML = `<span>📍</span> ${requesterState.location}`;
+    }
+  }
+
+  function attachEventListeners() {
+    // Requester actions
+    const requestBloodBtn = document.getElementById('requestBloodBtn');
+    if (requestBloodBtn) requestBloodBtn.onclick = () => { currentScreen = 'requestForm'; render(); };
+
+    const switchToDonor = document.getElementById('switchToDonorBtn');
+    if (switchToDonor) switchToDonor.onclick = () => { currentUserType = 'donor'; donorState.isAvailable = true; currentScreen = 'donorHome'; render(); };
+
+    const switchToRequester = document.getElementById('switchToRequesterBtn');
+    if (switchToRequester) switchToRequester.onclick = () => { currentUserType = 'requester'; currentScreen = 'splash'; render(); };
+
+    // Emergency form
+    const decrement = document.getElementById('decrementUnits');
+    if (decrement) decrement.onclick = () => { if(requesterState.units > 1) requesterState.units--; document.getElementById('unitsValue').innerText = requesterState.units; };
+    const increment = document.getElementById('incrementUnits');
+    if (increment) increment.onclick = () => { if(requesterState.units < 10) requesterState.units++; document.getElementById('unitsValue').innerText = requesterState.units; };
+    const bloodSelect = document.getElementById('bloodGroupSelect');
+    if (bloodSelect) bloodSelect.onchange = (e) => { requesterState.bloodGroup = e.target.value; };
+    const hospitalInput = document.getElementById('hospitalInput');
+    if (hospitalInput) hospitalInput.onchange = (e) => { requesterState.hospital = e.target.value; };
+    const refreshLoc = document.getElementById('refreshLocation');
+    if (refreshLoc) refreshLoc.onclick = () => { requesterState.location = "📍 Updated: Mirpur DOHS"; simulateLocationDetection(); };
+    const sendEmergency = document.getElementById('sendEmergencyBtn');
+    if (sendEmergency) sendEmergency.onclick = () => { 
+      if (!requesterState.location.includes('auto') && requesterState.location === 'Auto-detecting...') requesterState.location = "📍 Gulshan, Dhaka";
+      currentScreen = 'searching'; 
+      render();
+      // simulate donor finding after 2 sec
+      if (requesterState.searchingInterval) clearTimeout(requesterState.searchingInterval);
+      requesterState.searchingInterval = setTimeout(() => {
+        if (currentScreen === 'searching' && currentUserType === 'requester') {
+          requesterState.donor = { ...mockDonorFound, bloodGroup: requesterState.bloodGroup };
+          currentScreen = 'donorFound';
+          render();
+        }
+      }, 2200);
+    };
+    const cancelRequest = document.getElementById('cancelRequestBtn');
+    if (cancelRequest) cancelRequest.onclick = () => { currentScreen = 'splash'; render(); };
+    const cancelSearch = document.getElementById('cancelSearchBtn');
+    if (cancelSearch) cancelSearch.onclick = () => { if(requesterState.searchingInterval) clearTimeout(requesterState.searchingInterval); currentScreen = 'splash'; render(); };
+    const callDonor = document.getElementById('callDonorBtn');
+    if (callDonor) callDonor.onclick = () => alert("📞 Calling donor " + (requesterState.donor?.name || "Ayesha") + " (simulated)");
+    const chatDonor = document.getElementById('chatDonorBtn');
+    if (chatDonor) chatDonor.onclick = () => alert("💬 Chat with donor – emergency channel opened");
+    const completeManual = document.getElementById('completeManualBtn');
+    if (completeManual) completeManual.onclick = () => { currentScreen = 'completed'; render(); };
+    const thankDonor = document.getElementById('thankDonorBtn');
+    if (thankDonor) thankDonor.onclick = () => alert("🙏 Thank you message sent to donor!");
+    const reportIssue = document.getElementById('reportIssueBtn');
+    if (reportIssue) reportIssue.onclick = () => alert("Issue reported to LifeDrop support.");
+    const newRequest = document.getElementById('newRequestBtn');
+    if (newRequest) newRequest.onclick = () => { requesterState.units = 2; requesterState.bloodGroup = "A+"; requesterState.hospital = ""; currentScreen = 'requestForm'; render(); };
+    const backHome = document.getElementById('backToSplashHome');
+    if (backHome) backHome.onclick = () => { currentScreen = 'splash'; render(); };
+    
+    // DONOR TOGGLE
+    const toggleDiv = document.getElementById('availabilityToggle');
+    if (toggleDiv) toggleDiv.onclick = () => { donorState.isAvailable = !donorState.isAvailable; render(); };
+    // Simulate incoming request for donor (auto after 6 sec if donor is available & on donorHome)
+    if (currentUserType === 'donor' && currentScreen === 'donorHome' && donorState.isAvailable) {
+      if (window._simulateReqTimeout) clearTimeout(window._simulateReqTimeout);
+      window._simulateReqTimeout = setTimeout(() => {
+        if (currentUserType === 'donor' && currentScreen === 'donorHome' && donorState.isAvailable) {
+          currentScreen = 'incomingRequest';
+          render();
+        }
+      }, 4000);
+    }
+    const acceptEmergency = document.getElementById('acceptEmergencyBtn');
+    if (acceptEmergency) acceptEmergency.onclick = () => { currentScreen = 'liveConnection'; render(); };
+    const declineEmergency = document.getElementById('declineEmergencyBtn');
+    if (declineEmergency) declineEmergency.onclick = () => { currentScreen = 'donorHome'; render(); };
+    const liveCall = document.getElementById('liveCallBtn');
+    if (liveCall) liveCall.onclick = () => alert("📞 Calling patient emergency contact");
+    const liveChat = document.getElementById('liveChatBtn');
+    if (liveChat) liveChat.onclick = () => alert("💬 Live chat connected");
+    const navigate = document.getElementById('navigateBtn');
+    if (navigate) navigate.onclick = () => alert("🧭 Open maps navigation to hospital");
+    const completeDonation = document.getElementById('completeDonationBtn');
+    if (completeDonation) completeDonation.onclick = () => { alert("Donation completed! Thank you, hero."); currentScreen = 'donorHome'; donorState.isAvailable = true; render(); };
+  }
+
+  // initial location mock
+  function init() {
+    requesterState.location = "📍 Gulshan, Dhaka (auto)";
+    render();
+  }
+  init();
+</script>
+</body>
+</html>
